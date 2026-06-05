@@ -1,0 +1,241 @@
+/*  Variables */
+
+:root{
+    /* Box-Background-Colors */
+    --purple-one:  hsl(260, 100%, 95%);
+    --purple-two:  hsl(264, 82%, 80%);
+    --purple-three:  hsl(263, 55%, 52%);
+
+    --white: hsl(0, 0%, 100%);
+
+    --gray-100: hsl(214, 17%, 92%);
+    --gray-200: hsl(0, 0%, 81%);
+    --gray-400: hsl(224, 10%, 45%);
+    --gray-500: hsl(217, 19%, 35%);
+
+    --dark-blue:  hsl(219, 29%, 14%);
+
+    --black: hsl(0, 0%, 7%)
+}
+
+/* Reseting Defaults */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main Styles */
+
+body{
+    font-family: "Barlow Semi Condensed", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--gray-100);
+    min-height: 100vh;
+    height: auto;
+    padding: 20px;
+}
+
+
+main{
+    display: grid;
+    grid-template-columns: repeat(4 , 200px);
+    grid-template-rows: repeat(2 , 230px);
+    grid-template-areas: 
+    "box-one box-one box-two box-three"
+    "box-four box-five box-five box-three";
+    gap: 1.5rem;
+}
+
+main .box{
+    border-radius: 5px;
+    padding: 25px;
+    box-shadow: 10px 10px 5rem var(--gray-400);
+}
+
+.box section{
+    display: flex;
+    /* align-items: center; */
+}
+
+.img-description .name{
+    font-size: 12px;
+    font-weight: 500;
+}
+.img-description .status{
+    font-size: 10px;
+}
+
+.box section .img-description{
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+}
+
+
+main .box p{
+    font-size: 10px;
+    margin-top: 10px;
+    font-weight: 600;
+    line-height: 1rem;
+}
+
+main .box h3{
+    font-size: 1rem;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+main .box-one{
+    grid-area: box-one;
+    background-color: var(--purple-three);
+    color: var(--white);
+    position: relative;
+    z-index: 10;
+}
+
+main .box-one .quote{
+    position: absolute;
+    color: var(--gray-400);
+    right: 50px;
+    top: 0;
+    width: 80px;
+    height: 80px;
+    z-index: -1;
+
+}
+
+main .box-one p{
+    color: var(--gray-200);
+    
+}
+
+main .box-two{
+    grid-area: box-two;
+    background-color: var(--gray-500);
+    color: var(--gray-200);
+}
+
+main .box-two h3{
+    color: var(--gray-200);
+}
+main .box-three{
+    grid-area: box-three;
+    background-color: var(--white);
+    color: var(--gray-400);
+}
+
+main .box-four{
+    grid-area: box-four;
+    background-color: var(--white);
+    color: var(--gray-400);
+}
+
+main .box-five{
+    grid-area: box-five;
+    background-color: var(--dark-blue);
+    color: var(--gray-200);
+    
+}
+
+
+
+main .box img{
+    width: 25px;
+    height: 25px;
+}
+
+main .box-one section img{
+    border: 2px solid var(--purple-two);
+    border-radius: 50%;
+
+}
+main .box-two img{
+    border: 2px solid var(--purple-one);
+    border-radius: 50%;
+
+}
+main .box-three img{
+    border: 2px solid var(--purple-one);
+    border-radius: 50%;
+
+}
+main .box-four img{
+    border: 2px solid var(--purple-one);
+    border-radius: 50%;
+
+}
+main .box-five img{
+    border: 2px solid var(--purple-three);
+    border-radius: 50%;
+
+}
+
+
+/* Making Responsive */
+
+@media (max-width: 992px) {
+    main {
+        grid-template-columns: repeat(2, 1fr); /* Split layout into 2 columns */
+        grid-template-areas: 
+            "box-one box-one"
+            "box-two box-three"
+            "box-four box-three"
+            "box-five box-five";
+    }
+}
+
+
+@media (max-width: 600px) {
+    body {
+        padding: 1.5rem 1rem; 
+    }
+    
+    main {
+        grid-template-columns: 1fr; 
+        grid-template-areas: 
+            "box-one"
+            "box-two"
+            "box-three"
+            "box-four"
+            "box-five";
+    }
+}
+
+
+
+@media (max-width: 950px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: 
+            "box-one box-one"
+            "box-two box-three"
+            "box-four box-three"
+            "box-five box-five";
+        max-width: 700px;
+        width: 100%;
+    }
+}
+
+
+
+@media (max-width: 650px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: 
+            "box-one"
+            "box-two"
+            "box-three"
+            "box-four"
+            "box-five";
+    }
+}
+
+/* End of Css */
